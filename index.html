@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maintenance — Server Update in Progress</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <meta name="description" content="Professional maintenance page — server update in progress." />
+  <style>
+    :root{
+      --panel:#ffffff;
+      --bg-gradient:linear-gradient(135deg, #f5f7fa 0%, #e0eafc 100%);
+      --text:#1f2937;
+      --muted:#6b7280;
+      --primary:#3b82f6;
+      --primary-dim:#2563eb;
+      --danger:#ef4444;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body,html{height:100%;font-family:Inter,system-ui,Segoe UI,Roboto,Ubuntu,Cantarell,sans-serif;color:var(--text);background:var(--bg-gradient)}
+
+    .container{height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
+
+    .card{
+      background:var(--panel);
+      border-radius:20px;
+      padding:40px;
+      width:100%;max-width:600px;
+      text-align:center;
+      box-shadow:0 10px 25px rgba(0,0,0,.1);
+    }
+
+    .card h1{font-size:clamp(22px,4vw,32px);font-weight:800;margin-bottom:12px}
+    .card p{color:var(--muted);font-size:15px;margin-bottom:24px}
+
+    .loader{width:60px;height:60px;margin:0 auto 24px;position:relative}
+    .loader::after{
+      content:"";position:absolute;inset:0;border-radius:50%;border:5px solid transparent;border-top-color:var(--primary);
+      border-right-color:var(--primary);animation:spin 1s linear infinite;
+    }
+    .loader::before{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid rgba(0,0,0,.05)}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .progress{height:10px;background:rgba(0,0,0,.05);border-radius:999px;overflow:hidden;margin-bottom:16px}
+    .progress span{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-dim));animation:fill 6s ease-in-out infinite;box-shadow:0 0 8px rgba(59,130,246,.3)}
+    @keyframes fill{0%{width:10%}50%{width:90%}100%{width:10%}}
+
+    .count{font-size:14px;color:var(--muted);margin-bottom:20px}
+
+    .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+    .btn{
+      appearance:none;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;
+      font-weight:600;font-size:14px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;
+    }
+    .btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(59,130,246,.2)}
+    .btn-primary:hover{background:var(--primary-dim)}
+    .btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(0,0,0,.1)}
+    .btn-ghost:hover{background:rgba(0,0,0,.03)}
+    .btn-danger{background:var(--danger);color:#fff;box-shadow:0 4px 12px rgba(239,68,68,.2)}
+    .btn-danger:hover{background:#dc2626}
+
+    footer{margin-top:26px;font-size:12px;color:var(--muted)}
+    footer .code{font-family:monospace;color:var(--primary)}
+
+    noscript{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f3f4f6;color:#1f2937;padding:20px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" role="status" aria-live="polite">
+      <div class="loader" aria-label="Loading"></div>
+      <h1>Server Update in Progress</h1>
+      <p>We’re performing scheduled maintenance to enhance performance and reliability. Please wait a moment.</p>
+
+      <div class="progress"><span></span></div>
+      <div class="count">Auto refresh in <strong><span id="count">45</span>s</strong></div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="refreshNow" type="button">Refresh Now</button>
+        <a href="mailto:support@example.com" class="btn btn-ghost">Email Support</a>
+        <a href="https://wa.me/8801745182286" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp</a>
+        <a href="mailto:bugs@example.com?subject=Bug Report" class="btn btn-danger">Report Bug</a>
+      </div>
+<!-- Adsterra Banner Ad (320x50) -->
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'ed62e2790cc1b3672e2679df0f6ceb71',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/ed62e2790cc1b3672e2679df0f6ceb71/invoke.js"></script>
+
+      <footer>
+        Build: <span class="code" id="buildId"></span><br>
+        &copy; 2025 Your Company. All rights reserved.
+      </footer>
+    </div>
+  </div>
+
+  <noscript>
+    <div>
+      <h2>Server Maintenance</h2>
+      <p>Please refresh the page in a minute. JavaScript is required for auto-refresh.</p>
+    </div>
+  </noscript>
+
+  <script>
+    let secs = 45;
+    const countEl = document.getElementById('count');
+    const btn = document.getElementById('refreshNow');
+    btn.addEventListener('click', () => location.reload());
+    const tick = () => {secs--;countEl.textContent=secs;if(secs<=0)location.reload()};
+    setInterval(tick,1000);
+
+    document.getElementById('buildId').textContent=new Date().toISOString();
+  </script>
+</body>
+</html>
